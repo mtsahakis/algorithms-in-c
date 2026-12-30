@@ -7,8 +7,16 @@
 // Removes repeats from a sorted array, in place.
 // Returns the new length. Elements after that length don't matter
 size_t remove_duplicates(int *a, size_t n) {
-    // your code here
-    return 0;
+    assert(a != NULL);
+    if (n == 0) return 0;
+    size_t j = 1;
+    for (size_t i = 1; i < n; i++) {
+        if (a[i] != a[i - 1]) {
+            a[j] = a[i];
+            j++;
+        }
+    }
+    return j;
 }
 
 int main(void) {
