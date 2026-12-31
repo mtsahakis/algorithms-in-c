@@ -24,8 +24,6 @@ int *grow_malloc(int *a, size_t old_n, size_t new_n) {
 
 // Does the same job using realloc
 int *grow_realloc(int *a, size_t new_n) {
-    assert(a != NULL || new_n == 0);
-
     int *p = realloc(a, new_n * sizeof *p);
     if (p == NULL) return NULL;
     return p;
